@@ -12,6 +12,7 @@
 #include "IgorJSON.h"
 #include "IgorUtils.h"
 #include "Implementation.h"
+#include "Base64.h"
 
 int HandleExceptions(std::function<void()> func) {
 	try {
@@ -435,6 +436,7 @@ int IJSONGetObjectArray(IJSONGetObjectArrayParams* p) {
 	});
 }
 
+#pragma pack(2)		// All structures passed to Igor are two-byte aligned.
 struct IJSONElementWithKeyExistsParams
 {
 	Handle keyH;
@@ -451,6 +453,43 @@ int IJSONElementWithKeyExists(IJSONElementWithKeyExistsParams* p) {
 
 		json pObj = json::parse(obj);
 		p->result = (pObj.find(key) != pObj.end());
+	});
+}
+
+#pragma pack(2)		// All structures passed to Igor are two-byte aligned.
+struct IJSONBase64EncodeParams
+{
+	waveHndl wave;
+	Handle resultStr;
+};
+typedef struct IJSONBase64EncodeParams IJSONBase64EncodeParams;
+
+struct IJSONBase64DecodeParams
+{
+	Handle str;
+	waveHndl resultWave;
+};
+typedef struct IJSONBase64DecodeParams IJSONBase64DecodeParams;
+#pragma pack()		// Reset structure alignment to default.
+
+extern "C"
+int IJSONBase64Encode(IJSONBase64EncodeParams* p) {
+	p->resultStr = nullptr;
+	return HandleExceptions([=] () {
+		waveHndl wave = p->wave;
+		std::pair<char*, size_t> ptrAndSize = WaveDataPtrAndSize(wave);
+		std::string encoded = base64_encode(reinterpret_cast<unsigned char*>(ptrAndSize.first), ptrAndSize.second);
+		p->resultStr = StringAsHandle(encoded);
+	});
+}
+
+extern "C"
+int IJSONBase64Decode(IJSONBase64DecodeParams* p) {
+	p->resultWave = nullptr;
+	return HandleExceptions([=] () {
+		std::string encoded = HandleAsString(p->str);
+		std::string decoded = base64_decode(encoded);
+		p->resultWave = WaveWithData(decoded.c_str(), decoded.size());
 	});
 }
 
@@ -520,6 +559,10 @@ RegisterFunction()
 			break;
 		case 19:
 			return (XOPIORecResult)IJSONElementWithKeyExists;
+		case 20:
+			return (XOPIORecResult)IJSONBase64Encode;
+		case 21:
+			return (XOPIORecResult)IJSONBase64Decode;
 		default:
 			throw std::logic_error("Missing in RegisterFunction()");
 			break;

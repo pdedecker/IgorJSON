@@ -168,6 +168,18 @@ BEGIN
 		HSTRING_TYPE,				// First parameter type.
 		HSTRING_TYPE,				// Second parameter type.
 		0,							// NOTE: 0 required to terminate list of parameter types.
+
+	"IJSONBase64Encode\0",			// Function name.
+	F_UTIL | F_EXTERNAL,			// Function category,
+		HSTRING_TYPE,				// Return value type.
+		WAVE_TYPE,					// First parameter type.
+		0,							// NOTE: 0 required to terminate list of parameter types.
+
+	"IJSONBase64Decode\0",			// Function name.
+	F_UTIL | F_EXTERNAL,			// Function category,
+		WAVE_TYPE,					// Return value type.
+		HSTRING_TYPE,				// First parameter type.
+		0,							// NOTE: 0 required to terminate list of parameter types.
 	
 	// More function descriptions can appear here.
 	

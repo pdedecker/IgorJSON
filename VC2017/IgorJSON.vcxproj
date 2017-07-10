@@ -290,6 +290,7 @@
   <ItemGroup>
     <ClInclude Include="..\include\json.hpp" />
     <ClInclude Include="..\resource\resource.h" />
+    <ClInclude Include="..\src\Base64.h" />
     <ClInclude Include="..\src\IgorJSON.h" />
     <ClInclude Include="..\src\IgorUtils.h" />
     <ClInclude Include="..\src\Implementation.h" />
@@ -304,9 +305,9 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\src\Base64.cpp" />
     <ClCompile Include="..\src\IgorJSON.cpp" />
     <ClCompile Include="..\src\IgorUtils.cpp" />
-    <ClCompile Include="..\src\Implementation.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

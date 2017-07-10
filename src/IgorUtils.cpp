@@ -50,7 +50,7 @@ std::vector<std::string> WaveToStringArray(waveHndl w) {
 	std::shared_ptr<Handle> dataPtr(&wData, [] (Handle* hp) {DisposeHandle(*hp); });
 	size_t* strOffsets = reinterpret_cast<size_t*>(*wData);
 	char* strData = *wData;
-	for (int i = 0; i < numPoints; i += 1) {
+	for (size_t i = 0; i < numPoints; i += 1) {
 		size_t offset = strOffsets[i];
 		array.emplace_back(std::string(strData + offset));
 	}
@@ -131,4 +131,30 @@ waveHndl BoolArrayToWave(const std::vector<bool>& array) {
 	std::vector<double> dArray(array.size());
 	std::transform(array.cbegin(), array.cend(), dArray.begin(), [] (bool b) -> double {return b; });
 	return NumberArrayToWave(dArray);
+}
+
+std::pair<char*, size_t> WaveDataPtrAndSize(waveHndl w) {
+	if (w == nullptr) {
+		throw int(EXPECTED_TEXT_WAVE);
+	}
+	int wType = WaveType(w);
+	if ((wType == TEXT_WAVE_TYPE) || (wType == WAVE_TYPE) || (wType == DATAFOLDER_TYPE)) {
+		throw int(EXPECTED_NUMERIC_WAVE);
+	}
+
+	char* dataPtr = reinterpret_cast<char*>(WaveData(w));
+	size_t headerLength = dataPtr - *w;
+	size_t dataLength = GetHandleSize(w) - headerLength;
+	return std::pair<char*,size_t>(dataPtr, dataLength);
+}
+
+waveHndl WaveWithData(const char* data, size_t nBytes) {
+	waveHndl outputWave;
+	CountInt dimensionSizes[MAX_DIMENSIONS + 1] = { 0 };
+	dimensionSizes[0] = nBytes;
+	int err = MDMakeWave(&outputWave, "FREE", (Handle)-1, dimensionSizes, NT_I8 | NT_UNSIGNED, 1);
+	if (err)
+		throw err;
+	memcpy(WaveData(outputWave), data, nBytes);
+	return outputWave;
 }

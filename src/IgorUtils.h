@@ -13,3 +13,6 @@ std::vector<double> WaveToDoubleArray(waveHndl w);
 waveHndl StringArrayToWave(const std::vector<std::string>& array);
 waveHndl NumberArrayToWave(const std::vector<double>& array);
 waveHndl BoolArrayToWave(const std::vector<bool>& array);
+
+std::pair<char*, size_t> WaveDataPtrAndSize(waveHndl w);
+waveHndl WaveWithData(const char* data, size_t nBytes);
