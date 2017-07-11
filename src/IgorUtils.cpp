@@ -36,6 +36,9 @@ std::vector<std::string> WaveToStringArray(waveHndl w) {
 	int err = MDGetWaveDimensions(w, &numDims, nullptr);
 	if (err)
 		throw err;
+	if (numDims == 0) {
+		return std::vector<std::string>();
+	}
 	if (numDims != 1) {
 		throw int(INCOMPATIBLE_DIMENSIONING);
 	}
@@ -72,6 +75,9 @@ std::vector<double> WaveToDoubleArray(waveHndl w) {
 	int err = MDGetWaveDimensions(w, &numDims, nullptr);
 	if (err)
 		throw err;
+	if (numDims == 0) {
+		return std::vector<double>();
+	}
 	if (numDims != 1) {
 		throw int(INCOMPATIBLE_DIMENSIONING);
 	}
