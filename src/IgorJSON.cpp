@@ -338,6 +338,14 @@ struct IJSONGetObjectArrayParams
 };
 typedef struct IJSONGetObjectArrayParams IJSONGetObjectArrayParams;
 
+struct IJSONIsNullParams
+{
+	Handle keyH;
+	Handle objectH;
+	double result;
+};
+typedef struct IJSONIsNullParams IJSONIsNullParams;
+
 #pragma pack()		// Reset structure alignment to default.
 
 extern "C"
@@ -433,6 +441,17 @@ int IJSONGetObjectArray(IJSONGetObjectArrayParams* p) {
 		std::vector<std::string> strings(objs.size());
 		std::transform(objs.cbegin(), objs.cend(), strings.begin(), [] (const json& j) -> std::string {return j.dump(); });
 		p->resultWave = StringArrayToWave(strings);
+	});
+}
+
+extern "C"
+int IJSONIsNull(IJSONIsNullParams* p) {
+	return HandleExceptions([=] () {
+		std::string obj = HandleAsString(p->objectH);
+		std::string key = HandleAsString(p->keyH);
+
+		json pObj = json::parse(obj);
+		p->result = pObj.at(key).is_null();
 	});
 }
 
@@ -558,11 +577,17 @@ RegisterFunction()
 			return (XOPIORecResult)IJSONGetObjectArray;
 			break;
 		case 19:
-			return (XOPIORecResult)IJSONElementWithKeyExists;
+			return (XOPIORecResult)IJSONIsNull;
+			break;
 		case 20:
-			return (XOPIORecResult)IJSONBase64Encode;
+			return (XOPIORecResult)IJSONElementWithKeyExists;
+			break;
 		case 21:
+			return (XOPIORecResult)IJSONBase64Encode;
+			break;
+		case 22:
 			return (XOPIORecResult)IJSONBase64Decode;
+			break;
 		default:
 			throw std::logic_error("Missing in RegisterFunction()");
 			break;
