@@ -225,7 +225,7 @@ int IJSONInsertBooleanArray(IJSONInsertBooleanArrayParams* p) {
 		std::string obj = HandleAsString(p->objectH);
 		std::string key = HandleAsString(p->keyH);
 		std::vector<double> vals = WaveToDoubleArray(p->valsWave);
-		std::vector<boolean> bools(vals.size());
+		std::vector<bool> bools(vals.size());
 		std::transform(vals.cbegin(), vals.cend(), bools.begin(), [] (double v) -> bool {return v != 0.0; });
 
 		std::string result = InsertValue(obj, key, bools);

@@ -141,7 +141,7 @@ waveHndl BoolArrayToWave(const std::vector<bool>& array) {
 
 std::pair<char*, size_t> WaveDataPtrAndSize(waveHndl w) {
 	if (w == nullptr) {
-		throw int(EXPECTED_TEXT_WAVE);
+		throw int(EXPECTED_NUMERIC_WAVE);
 	}
 	int wType = WaveType(w);
 	if ((wType == TEXT_WAVE_TYPE) || (wType == WAVE_TYPE) || (wType == DATAFOLDER_TYPE)) {
@@ -149,8 +149,7 @@ std::pair<char*, size_t> WaveDataPtrAndSize(waveHndl w) {
 	}
 
 	char* dataPtr = reinterpret_cast<char*>(WaveData(w));
-	size_t headerLength = dataPtr - *w;
-	size_t dataLength = GetHandleSize(w) - headerLength;
+	size_t dataLength = WaveMemorySize(w, 2);
 	return std::pair<char*,size_t>(dataPtr, dataLength);
 }
 
