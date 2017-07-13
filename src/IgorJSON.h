@@ -1,5 +1,5 @@
 /*
-	IgorJSON.h -- equates for IgorJSON XOP
+    IgorJSON.h -- equates for IgorJSON XOP
 */
 
 /* IgorJSON custom error codes */
