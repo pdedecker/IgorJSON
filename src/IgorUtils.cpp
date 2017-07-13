@@ -8,14 +8,14 @@ std::string HandleAsString(Handle H) {
     if (H == nullptr) {
         throw int(USING_NULL_STRVAR);
     }
-    size_t len = GetHandleSize(H);
+    size_t len = WMGetHandleSize(H);
     std::string result(len, '0');
     GetCStringFromHandle(H, &(result[0]), len);
     return result;
 }
 
 Handle StringAsHandle(const std::string& str) {
-    Handle H = NewHandle(str.size());
+    Handle H = WMNewHandle(str.size());
     if (H == nullptr) {
         throw int(NOMEM);
     }
@@ -50,7 +50,7 @@ std::vector<std::string> WaveToStringArray(waveHndl w) {
     err = GetTextWaveData(w, 1, &wData);
     if (err)
         throw err;
-    std::shared_ptr<Handle> dataPtr(&wData, [] (Handle* hp) {DisposeHandle(*hp); });
+    std::shared_ptr<Handle> dataPtr(&wData, [] (Handle* hp) {WMDisposeHandle(*hp); });
     size_t* strOffsets = reinterpret_cast<size_t*>(*wData);
     char* strData = *wData;
     for (size_t i = 0; i < numPoints; i += 1) {
@@ -103,10 +103,10 @@ waveHndl StringArrayToWave(const std::vector<std::string>& array) {
     std::vector<size_t> stringLengths(nStrings);
     std::transform(array.cbegin(), array.cend(), stringLengths.begin(), [] (const auto& str) -> size_t {return str.length(); });
     size_t summedStrLength = std::accumulate(stringLengths.cbegin(), stringLengths.cend(), (size_t)0);
-    Handle textData = NewHandle(summedStrLength + nStrings);	// extra space for null
+    Handle textData = WMNewHandle(summedStrLength + nStrings);	// extra space for null
     if (textData == nullptr)
         throw int(NOMEM);
-    std::shared_ptr<Handle> textDataPtr(&textData, [] (Handle* h) {DisposeHandle(*h); });
+    std::shared_ptr<Handle> textDataPtr(&textData, [] (Handle* h) {WMDisposeHandle(*h); });
     char* bufPtr = *textData;
     for (const auto& str : array) {
         memcpy(bufPtr, str.c_str(), str.length() + 1);
