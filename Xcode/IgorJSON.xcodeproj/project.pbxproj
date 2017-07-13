@@ -1,0 +1,413 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
+		D03D0F6C1F17813C00A5527E /* json.hpp in Headers */ = {isa = PBXBuildFile; fileRef = D03D0F6B1F17813C00A5527E /* json.hpp */; };
+		D03D0F6E1F1783EA00A5527E /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D03D0F6D1F1783EA00A5527E /* Cocoa.framework */; };
+		D03D0F711F17845A00A5527E /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D04AC4021F14D0A3007DA9FD /* Carbon.framework */; };
+		D03D0F731F1784DB00A5527E /* libXOPSupportUniversal.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D03D0F721F1784DB00A5527E /* libXOPSupportUniversal.a */; };
+		D03D0F751F17852C00A5527E /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D03D0F741F17852C00A5527E /* AudioToolbox.framework */; };
+		D04AC3F81F14CF05007DA9FD /* Base64.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D04AC3F11F14CF05007DA9FD /* Base64.cpp */; };
+		D04AC3F91F14CF05007DA9FD /* Base64.h in Headers */ = {isa = PBXBuildFile; fileRef = D04AC3F21F14CF05007DA9FD /* Base64.h */; };
+		D04AC3FA1F14CF05007DA9FD /* IgorJSON.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D04AC3F31F14CF05007DA9FD /* IgorJSON.cpp */; };
+		D04AC3FB1F14CF05007DA9FD /* IgorJSON.h in Headers */ = {isa = PBXBuildFile; fileRef = D04AC3F41F14CF05007DA9FD /* IgorJSON.h */; };
+		D04AC3FC1F14CF05007DA9FD /* IgorUtils.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D04AC3F51F14CF05007DA9FD /* IgorUtils.cpp */; };
+		D04AC3FD1F14CF05007DA9FD /* IgorUtils.h in Headers */ = {isa = PBXBuildFile; fileRef = D04AC3F61F14CF05007DA9FD /* IgorUtils.h */; };
+		D04AC3FE1F14CF05007DA9FD /* Implementation.h in Headers */ = {isa = PBXBuildFile; fileRef = D04AC3F71F14CF05007DA9FD /* Implementation.h */; };
+		D04AC4001F14CF3E007DA9FD /* IgorJSON.r in Rez */ = {isa = PBXBuildFile; fileRef = D04AC3FF1F14CF3E007DA9FD /* IgorJSON.r */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AAB6C0B30587E93000D4AD2E /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents;
+			dstSubfolderSpec = 1;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		089C167EFE841241C02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8D01CCD10486CAD60068D4B7 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8D01CCD20486CAD60068D4B7 /* IgorJSON.xop */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IgorJSON.xop; sourceTree = BUILT_PRODUCTS_DIR; };
+		D03D0F6B1F17813C00A5527E /* json.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = json.hpp; path = ../include/json.hpp; sourceTree = "<group>"; };
+		D03D0F6D1F1783EA00A5527E /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		D03D0F721F1784DB00A5527E /* libXOPSupportUniversal.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libXOPSupportUniversal.a; path = ../../XOPSupport/Xcode/libXOPSupportUniversal.a; sourceTree = "<group>"; };
+		D03D0F741F17852C00A5527E /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		D04AC3F11F14CF05007DA9FD /* Base64.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Base64.cpp; path = ../src/Base64.cpp; sourceTree = SOURCE_ROOT; };
+		D04AC3F21F14CF05007DA9FD /* Base64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Base64.h; path = ../src/Base64.h; sourceTree = SOURCE_ROOT; };
+		D04AC3F31F14CF05007DA9FD /* IgorJSON.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = IgorJSON.cpp; path = ../src/IgorJSON.cpp; sourceTree = SOURCE_ROOT; };
+		D04AC3F41F14CF05007DA9FD /* IgorJSON.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = IgorJSON.h; path = ../src/IgorJSON.h; sourceTree = SOURCE_ROOT; };
+		D04AC3F51F14CF05007DA9FD /* IgorUtils.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = IgorUtils.cpp; path = ../src/IgorUtils.cpp; sourceTree = SOURCE_ROOT; };
+		D04AC3F61F14CF05007DA9FD /* IgorUtils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = IgorUtils.h; path = ../src/IgorUtils.h; sourceTree = SOURCE_ROOT; };
+		D04AC3F71F14CF05007DA9FD /* Implementation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Implementation.h; path = ../src/Implementation.h; sourceTree = SOURCE_ROOT; };
+		D04AC3FF1F14CF3E007DA9FD /* IgorJSON.r */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.rez; name = IgorJSON.r; path = ../resource/IgorJSON.r; sourceTree = SOURCE_ROOT; };
+		D04AC4021F14D0A3007DA9FD /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8D01CCCD0486CAD60068D4B7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D03D0F751F17852C00A5527E /* AudioToolbox.framework in Frameworks */,
+				D03D0F711F17845A00A5527E /* Carbon.framework in Frameworks */,
+				D03D0F6E1F1783EA00A5527E /* Cocoa.framework in Frameworks */,
+				D03D0F731F1784DB00A5527E /* libXOPSupportUniversal.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		089C166AFE841209C02AAC07 /* IgorJSON */ = {
+			isa = PBXGroup;
+			children = (
+				08FB77ADFE841716C02AAC07 /* Source */,
+				089C167CFE841241C02AAC07 /* Resources */,
+				089C1671FE841209C02AAC07 /* External Frameworks and Libraries */,
+				19C28FB4FE9D528D11CA2CBB /* Products */,
+				D04AC4011F14D0A3007DA9FD /* Frameworks */,
+			);
+			name = IgorJSON;
+			sourceTree = "<group>";
+		};
+		089C1671FE841209C02AAC07 /* External Frameworks and Libraries */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "External Frameworks and Libraries";
+			sourceTree = "<group>";
+		};
+		089C167CFE841241C02AAC07 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D04AC3FF1F14CF3E007DA9FD /* IgorJSON.r */,
+				8D01CCD10486CAD60068D4B7 /* Info.plist */,
+				089C167DFE841241C02AAC07 /* InfoPlist.strings */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		08FB77ADFE841716C02AAC07 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				D03D0F6B1F17813C00A5527E /* json.hpp */,
+				D04AC3F11F14CF05007DA9FD /* Base64.cpp */,
+				D04AC3F21F14CF05007DA9FD /* Base64.h */,
+				D04AC3F31F14CF05007DA9FD /* IgorJSON.cpp */,
+				D04AC3F41F14CF05007DA9FD /* IgorJSON.h */,
+				D04AC3F51F14CF05007DA9FD /* IgorUtils.cpp */,
+				D04AC3F61F14CF05007DA9FD /* IgorUtils.h */,
+				D04AC3F71F14CF05007DA9FD /* Implementation.h */,
+			);
+			name = Source;
+			sourceTree = "<group>";
+		};
+		19C28FB4FE9D528D11CA2CBB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8D01CCD20486CAD60068D4B7 /* IgorJSON.xop */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D04AC4011F14D0A3007DA9FD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D03D0F741F17852C00A5527E /* AudioToolbox.framework */,
+				D03D0F721F1784DB00A5527E /* libXOPSupportUniversal.a */,
+				D03D0F6D1F1783EA00A5527E /* Cocoa.framework */,
+				D04AC4021F14D0A3007DA9FD /* Carbon.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		8D01CCC70486CAD60068D4B7 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D04AC3FE1F14CF05007DA9FD /* Implementation.h in Headers */,
+				D04AC3F91F14CF05007DA9FD /* Base64.h in Headers */,
+				D04AC3FD1F14CF05007DA9FD /* IgorUtils.h in Headers */,
+				D03D0F6C1F17813C00A5527E /* json.hpp in Headers */,
+				D04AC3FB1F14CF05007DA9FD /* IgorJSON.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		8D01CCC60486CAD60068D4B7 /* IgorJSON */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 891551E8093FB0F00062870E /* Build configuration list for PBXNativeTarget "IgorJSON" */;
+			buildPhases = (
+				8D01CCC70486CAD60068D4B7 /* Headers */,
+				8D01CCC90486CAD60068D4B7 /* Resources */,
+				8D01CCCB0486CAD60068D4B7 /* Sources */,
+				8D01CCCD0486CAD60068D4B7 /* Frameworks */,
+				8D01CCCF0486CAD60068D4B7 /* Rez */,
+				AAB6C0B30587E93000D4AD2E /* CopyFiles */,
+				D03D0F761F1785A600A5527E /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = IgorJSON;
+			productInstallPath = "$(HOME)/Library/Bundles";
+			productName = IgorJSON;
+			productReference = 8D01CCD20486CAD60068D4B7 /* IgorJSON.xop */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		089C1669FE841209C02AAC07 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0420;
+			};
+			buildConfigurationList = 891551EC093FB0F00062870E /* Build configuration list for PBXProject "IgorJSON" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 1;
+			knownRegions = (
+				English,
+				Japanese,
+				French,
+				German,
+			);
+			mainGroup = 089C166AFE841209C02AAC07 /* IgorJSON */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8D01CCC60486CAD60068D4B7 /* IgorJSON */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8D01CCC90486CAD60068D4B7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D01CCCA0486CAD60068D4B7 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXRezBuildPhase section */
+		8D01CCCF0486CAD60068D4B7 /* Rez */ = {
+			isa = PBXRezBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D04AC4001F14CF3E007DA9FD /* IgorJSON.r in Rez */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXRezBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		D03D0F761F1785A600A5527E /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"$TARGET_BUILD_DIR/\"\n\nL32=\"$WRAPPER_NAME\"\nTARGET_NAME_64=\"${TARGET_NAME}64\"\nL64=\"${TARGET_NAME_64}${WRAPPER_SUFFIX}\"\n\nLIPO_OUTPUT=`lipo -info \"${L32}/Contents/MacOS/${TARGET_NAME}\"`\nGREP_OUTPUT=`echo \"${LIPO_OUTPUT}\" | grep \"Non-fat file\"`\nif [ \"${GREP_OUTPUT}\" ]; then\necho \"already non-universal binary\"\nexit 0\nfi\n\necho \"creating thinned 32 and 64 bit versions\"\n\n# create 64-bit variant by copying\nrm -rf \"$L64\"\ncp -R \"$L32\" \"$L64\"\n\n# rename executable inside 64 bit version\nmv \"${L64}/Contents/MacOS/${TARGET_NAME}\" \"${L64}/Contents/MacOS/${TARGET_NAME_64}\"\n# rename executable inside the info.plist\ncat \"${L64}/Contents/Info.plist\" | sed \"s/\\<string\\>${TARGET_NAME}\\<\\/string\\>/\\<string\\>${TARGET_NAME_64}\\<\\/string\\>/\" > \"${L64}/Contents/Info2.plist\"\nrm \"${L64}/Contents/Info.plist\"\nmv \"${L64}/Contents/Info2.plist\" \"${L64}/Contents/Info.plist\"\n# rename resources file\nmv \"${L64}/Contents/Resources/${TARGET_NAME}.rsrc\" \"${L64}/Contents/Resources/${TARGET_NAME_64}.rsrc\"\n\n# trim 64-bit code from 32 bit XOP\nlipo -thin i386 -output \"${L32}/Contents/MacOS/${TARGET_NAME}2\" \"${L32}/Contents/MacOS/${TARGET_NAME}\"\nrm \"${L32}/Contents/MacOS/${TARGET_NAME}\"\nmv \"${L32}/Contents/MacOS/${TARGET_NAME}2\" \"${L32}/Contents/MacOS/${TARGET_NAME}\"\n\n#trim 32-bit code from 64 bit XOP\nlipo -thin x86_64 -output \"${L64}/Contents/MacOS/${TARGET_NAME_64}2\" \"${L64}/Contents/MacOS/${TARGET_NAME_64}\"\nrm \"${L64}/Contents/MacOS/${TARGET_NAME_64}\"\nmv \"${L64}/Contents/MacOS/${TARGET_NAME_64}2\" \"${L64}/Contents/MacOS/${TARGET_NAME_64}\"\n\nexit 0";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8D01CCCB0486CAD60068D4B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D04AC3FC1F14CF05007DA9FD /* IgorUtils.cpp in Sources */,
+				D04AC3FA1F14CF05007DA9FD /* IgorJSON.cpp in Sources */,
+				D04AC3F81F14CF05007DA9FD /* Base64.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		089C167DFE841241C02AAC07 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				089C167EFE841241C02AAC07 /* English */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		891551E9093FB0F00062870E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				DEBUGGING_SYMBOLS = YES;
+				EXPORTED_SYMBOLS_FILE = ./Exports.exp;
+				FRAMEWORK_SEARCH_PATHS = "";
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = TARGET_OS_MAC;
+				GENERATE_PKGINFO = YES;
+				HEADER_SEARCH_PATHS = (
+					../include,
+					../../XOPSupport,
+				);
+				INFOPLIST_FILE = Info.plist;
+				INSTALL_PATH = "$(HOME)/Library/Bundles";
+				LIBRARY_SEARCH_PATHS = ../../XOPSupport/Xcode;
+				LIBRARY_STYLE = Bundle;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "-i ../../XOPSupport";
+				PRODUCT_NAME = IgorJSON;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wno-parentheses";
+				WRAPPER_EXTENSION = xop;
+				ZERO_LINK = NO;
+			};
+			name = Debug;
+		};
+		891551EA093FB0F00062870E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				EXPORTED_SYMBOLS_FILE = ./Exports.exp;
+				FRAMEWORK_SEARCH_PATHS = "";
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = TARGET_OS_MAC;
+				GENERATE_PKGINFO = YES;
+				HEADER_SEARCH_PATHS = (
+					../include,
+					../../XOPSupport,
+				);
+				INFOPLIST_FILE = Info.plist;
+				INSTALL_PATH = "$(HOME)/Library/Bundles";
+				LIBRARY_SEARCH_PATHS = ../../XOPSupport/Xcode;
+				LIBRARY_STYLE = Bundle;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "-i ../../XOPSupport";
+				PRODUCT_NAME = IgorJSON;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wno-parentheses";
+				WRAPPER_EXTENSION = xop;
+				ZERO_LINK = NO;
+			};
+			name = Release;
+		};
+		891551EB093FB0F00062870E /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXPORTED_SYMBOLS_FILE = ./Exports.exp;
+				FRAMEWORK_SEARCH_PATHS = "";
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = TARGET_OS_MAC;
+				GENERATE_PKGINFO = YES;
+				HEADER_SEARCH_PATHS = (
+					../include,
+					../../XOPSupport,
+				);
+				INFOPLIST_FILE = Info.plist;
+				INSTALL_PATH = "$(HOME)/Library/Bundles";
+				LIBRARY_SEARCH_PATHS = ../../XOPSupport/Xcode;
+				LIBRARY_STYLE = Bundle;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "-i ../../XOPSupport";
+				PRODUCT_NAME = IgorJSON;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = "-Wno-parentheses";
+				WRAPPER_EXTENSION = xop;
+				ZERO_LINK = NO;
+			};
+			name = Default;
+		};
+		891551ED093FB0F00062870E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
+				GCC_VERSION = "";
+				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wno-parentheses";
+			};
+			name = Debug;
+		};
+		891551EE093FB0F00062870E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
+				GCC_VERSION = "";
+				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wno-parentheses";
+			};
+			name = Release;
+		};
+		891551EF093FB0F00062870E /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++14";
+				GCC_VERSION = "";
+				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = "-Wno-parentheses";
+			};
+			name = Default;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		891551E8093FB0F00062870E /* Build configuration list for PBXNativeTarget "IgorJSON" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				891551E9093FB0F00062870E /* Debug */,
+				891551EA093FB0F00062870E /* Release */,
+				891551EB093FB0F00062870E /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+		891551EC093FB0F00062870E /* Build configuration list for PBXProject "IgorJSON" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				891551ED093FB0F00062870E /* Debug */,
+				891551EE093FB0F00062870E /* Release */,
+				891551EF093FB0F00062870E /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 089C1669FE841209C02AAC07 /* Project object */;
+}
