@@ -29,25 +29,25 @@ END
 1100 XOPF							// Describes functions added by XOP to IGOR.
 BEGIN
     "IJSONIsValidObject\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     NT_FP64,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONNewObject\0",				// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONInsertString\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         HSTRING_TYPE,				// Third parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
     "IJSONInsertStringArray\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
@@ -55,14 +55,14 @@ BEGIN
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONInsertNumber\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         NT_FP64,				    // Third parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
     "IJSONInsertNumberArray\0",		// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
@@ -70,14 +70,14 @@ BEGIN
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONInsertBoolean\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         NT_FP64,				    // Third parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
     "IJSONInsertBooleanArray\0",	// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
@@ -85,14 +85,14 @@ BEGIN
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONInsertObject\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         HSTRING_TYPE,				// Third parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
     "IJSONInsertObjectArray\0",		// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
@@ -100,90 +100,90 @@ BEGIN
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONInsertNull\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetString\0",				// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetStringArray\0",				// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
         WAVE_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetNumber\0",				// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     NT_FP64,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetNumberArray\0",		// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     WAVE_TYPE,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetBoolean\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     NT_FP64,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetBooleanArray\0",		// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     WAVE_TYPE,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetObject\0",				// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     HSTRING_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONGetObjectArray\0",		// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     WAVE_TYPE,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONIsNull\0",				// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     NT_FP64,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONElementWithKeyExists\0",	// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
     NT_FP64,						// Return value type.
         HSTRING_TYPE,				// First parameter type.
         HSTRING_TYPE,				// Second parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONBase64Encode\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
         HSTRING_TYPE,				// Return value type.
         WAVE_TYPE,					// First parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
     "IJSONBase64Decode\0",			// Function name.
-    F_UTIL | F_EXTERNAL,			// Function category,
+    F_EXTERNAL | F_THREADSAFE,			// Function category,
         WAVE_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.

@@ -41,11 +41,13 @@ int HandleExceptions(std::function<void()> func) {
 struct IJSONIsValidObjectParams
 {
     Handle contentsH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     double result;
 };
 typedef struct IJSONIsValidObjectParams IJSONIsValidObjectParams;
 
 struct IJSONNewObjectParams {
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONNewObjectParams IJSONNewObjectParams;
@@ -54,6 +56,7 @@ struct IJSONInsertStringParams {
     Handle contentsH;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertStringParams IJSONInsertStringParams;
@@ -63,6 +66,7 @@ struct IJSONInsertStringArrayParams
     waveHndl strWave;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertStringArrayParams IJSONInsertStringArrayParams;
@@ -72,6 +76,7 @@ struct IJSONInsertNumberParams
     double val;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertNumberParams IJSONInsertNumberParams;
@@ -81,6 +86,7 @@ struct IJSONInsertNumberArrayParams
     waveHndl valsWave;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertNumberArrayParams IJSONInsertNumberArrayParams;
@@ -90,6 +96,7 @@ struct IJSONInsertBooleanParams
     double val;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertBooleanParams IJSONInsertBooleanParams;
@@ -99,6 +106,7 @@ struct IJSONInsertBooleanArrayParams
     waveHndl valsWave;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertBooleanArrayParams IJSONInsertBooleanArrayParams;
@@ -108,6 +116,7 @@ struct IJSONInsertObjectParams
     Handle contentsH;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertObjectParams IJSONInsertObjectParams;
@@ -117,6 +126,7 @@ struct IJSONInsertObjectArrayParams
     waveHndl strWave;
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertObjectArrayParams IJSONInsertObjectArrayParams;
@@ -125,6 +135,7 @@ struct IJSONInsertNullParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONInsertNullParams IJSONInsertNullParams;
@@ -278,6 +289,7 @@ struct IJSONGetStringParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONGetStringParams IJSONGetStringParams;
@@ -286,6 +298,7 @@ struct IJSONGetStringArrayParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     waveHndl resultWave;
 };
 typedef struct IJSONGetStringArrayParams IJSONGetStringArrayParams;
@@ -294,6 +307,7 @@ struct IJSONGetNumberParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     double result;
 };
 typedef struct IJSONGetNumberParams IJSONGetNumberParams;
@@ -302,6 +316,7 @@ struct IJSONGetNumberArrayParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     waveHndl resultWave;
 };
 typedef struct IJSONGetNumberArrayParams IJSONGetNumberArrayParams;
@@ -310,6 +325,7 @@ struct IJSONGetBooleanParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     double result;
 };
 typedef struct IJSONGetBooleanParams IJSONGetBooleanParams;
@@ -318,6 +334,7 @@ struct IJSONGetBooleanArrayParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     waveHndl resultWave;
 };
 typedef struct IJSONGetBooleanArrayParams IJSONGetBooleanArrayParams;
@@ -326,6 +343,7 @@ struct IJSONGetObjectParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultH;
 };
 typedef struct IJSONGetObjectParams IJSONGetObjectParams;
@@ -334,6 +352,7 @@ struct IJSONGetObjectArrayParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     waveHndl resultWave;;
 };
 typedef struct IJSONGetObjectArrayParams IJSONGetObjectArrayParams;
@@ -342,6 +361,7 @@ struct IJSONIsNullParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     double result;
 };
 typedef struct IJSONIsNullParams IJSONIsNullParams;
@@ -460,6 +480,7 @@ struct IJSONElementWithKeyExistsParams
 {
     Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     double result;
 };
 typedef struct IJSONElementWithKeyExistsParams IJSONElementWithKeyExistsParams;
@@ -479,6 +500,7 @@ int IJSONElementWithKeyExists(IJSONElementWithKeyExistsParams* p) {
 struct IJSONBase64EncodeParams
 {
     waveHndl wave;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     Handle resultStr;
 };
 typedef struct IJSONBase64EncodeParams IJSONBase64EncodeParams;
@@ -486,6 +508,7 @@ typedef struct IJSONBase64EncodeParams IJSONBase64EncodeParams;
 struct IJSONBase64DecodeParams
 {
     Handle str;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     waveHndl resultWave;
 };
 typedef struct IJSONBase64DecodeParams IJSONBase64DecodeParams;
