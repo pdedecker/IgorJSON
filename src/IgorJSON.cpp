@@ -353,7 +353,7 @@ struct IJSONGetObjectArrayParams
     Handle keyH;
     Handle objectH;
     UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
-    waveHndl resultWave;;
+    waveHndl resultWave;
 };
 typedef struct IJSONGetObjectArrayParams IJSONGetObjectArrayParams;
 
@@ -476,23 +476,50 @@ int IJSONIsNull(IJSONIsNullParams* p) {
 }
 
 #pragma pack(2)		// All structures passed to Igor are two-byte aligned.
-struct IJSONElementWithKeyExistsParams
+struct IJSONGetTopLevelKeysInObjectParams
 {
-    Handle keyH;
     Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
+    waveHndl resultWave;
+};
+typedef struct IJSONGetTopLevelKeysInObjectParams IJSONGetTopLevelKeysInObjectParams;
+
+extern "C"
+int IJSONGetTopLevelKeysInObject(IJSONGetTopLevelKeysInObjectParams* p) {
+    p->resultWave = nullptr;
+    return HandleExceptions([=] () {
+        std::string obj = HandleAsString(p->objectH);
+
+        json pObj = json::parse(obj);
+
+        std::vector<std::string> keys;
+        //for (const auto& it : pObj) {
+        for (auto it = pObj.begin(); it != pObj.end(); ++it) {
+            keys.push_back(it.key());
+        }
+
+        p->resultWave = StringArrayToWave(keys);
+    });
+}
+
+#pragma pack(2)		// All structures passed to Igor are two-byte aligned.
+struct IJSONEqualObjectsParams {
+    Handle object1H;
+    Handle object2H;
     UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
     double result;
 };
-typedef struct IJSONElementWithKeyExistsParams IJSONElementWithKeyExistsParams;
+typedef struct IJSONEqualObjectsParams IJSONEqualObjectsParams;
 
 extern "C"
-int IJSONElementWithKeyExists(IJSONElementWithKeyExistsParams* p) {
-    return HandleExceptions([=] () {
-        std::string obj = HandleAsString(p->objectH);
-        std::string key = HandleAsString(p->keyH);
+int IJSONEqualObjects(IJSONEqualObjectsParams* p) {
+    return HandleExceptions([=]() {
+        std::string obj1 = HandleAsString(p->object1H);
+        std::string obj2 = HandleAsString(p->object1H);
 
-        json pObj = json::parse(obj);
-        p->result = (pObj.find(key) != pObj.end());
+        json pObj1 = json::parse(obj1);
+        json pObj2 = json::parse(obj2);
+        p->result = (pObj1 == pObj2);
     });
 }
 
@@ -603,12 +630,15 @@ RegisterFunction()
             return (XOPIORecResult)IJSONIsNull;
             break;
         case 20:
-            return (XOPIORecResult)IJSONElementWithKeyExists;
+            return (XOPIORecResult)IJSONGetTopLevelKeysInObject;
             break;
         case 21:
-            return (XOPIORecResult)IJSONBase64Encode;
+            return (XOPIORecResult)IJSONEqualObjects;
             break;
         case 22:
+            return (XOPIORecResult)IJSONBase64Encode;
+            break;
+        case 23:
             return (XOPIORecResult)IJSONBase64Decode;
             break;
         default:
