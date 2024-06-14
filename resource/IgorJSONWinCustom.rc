@@ -8,8 +8,6 @@
 
 1100 STR#					// Custom error messages.
 BEGIN
-    "IgorJSON requires Igor 6.20 or later.\0",			// Symbol from IgorJSON.h: OLD_IGOR
-
     // You can add error messages here.
     
     0,								// NOTE: 0 required to terminate the resource.
@@ -193,6 +191,12 @@ BEGIN
         WAVE_TYPE,					// Return value type.
         HSTRING_TYPE,				// First parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
+
+	"IJSONPrettyFormat\0",			// Function name.
+	F_EXTERNAL | F_THREADSAFE,			// Function category,
+	HSTRING_TYPE,					// Return value type.
+	HSTRING_TYPE,				// First parameter type.
+	0,							// NOTE: 0 required to terminate list of parameter types.
     
     // More function descriptions can appear here.
     

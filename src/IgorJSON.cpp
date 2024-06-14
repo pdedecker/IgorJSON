@@ -524,6 +524,24 @@ int IJSONEqualObjects(IJSONEqualObjectsParams* p) {
 }
 
 #pragma pack(2)		// All structures passed to Igor are two-byte aligned.
+struct IJSONPrettyFormatParams {
+	Handle objectH;
+	UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
+	Handle result;
+};
+typedef struct IJSONEqualObjectsParams IJSONEqualObjectsParams;
+
+extern "C"
+int IJSONPrettyFormat(IJSONPrettyFormatParams* p) {
+	p->result = nullptr;
+	return HandleExceptions([=]() {
+		json pObj = json::parse(HandleAsString(p->objectH));
+		std::string formatted = pObj.dump(4);
+		p->result = StringAsHandle(formatted);
+	});
+}
+
+#pragma pack(2)		// All structures passed to Igor are two-byte aligned.
 struct IJSONBase64EncodeParams
 {
     waveHndl wave;
@@ -641,6 +659,9 @@ RegisterFunction()
         case 23:
             return (XOPIORecResult)IJSONBase64Decode;
             break;
+		case 24:
+			return (XOPIORecResult)IJSONPrettyFormat;
+			break;
         default:
             throw std::logic_error("Missing in RegisterFunction()");
             break;
@@ -715,7 +736,7 @@ XOPMain(IORecHandle ioRecHandle)			// The use of XOPMain rather than main means 
     XOPInit(ioRecHandle);					// Do standard XOP initialization
     SetXOPEntry(XOPEntry);					// Set entry point for future calls
     
-    if (igorVersion < 620) {
+    if (igorVersion < 800) {
         SetXOPResult(OLD_IGOR);
         return EXIT_FAILURE;
     }
