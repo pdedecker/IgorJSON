@@ -20,7 +20,7 @@ igorlibdir = join_paths(meson.project_source_root(), '../XOPSupport')
 igorSupportLibDir = join_paths(meson.project_source_root(), '../XOPSupport/VC')
 igorlibs = [cc.find_library('Igor64', dirs:[igorlibdir]), cc.find_library('XOPSupport64', dirs:[igorSupportLibDir])]
 
-library('IgorJSON64',
+library('IgorJSON-64',
         jsonSources, igorResource,
         include_directories: [incdir, igorincdir],
         dependencies : [libraries, igorlibs],
