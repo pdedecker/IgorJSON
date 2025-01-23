@@ -145,8 +145,12 @@ typedef struct IJSONInsertNullParams IJSONInsertNullParams;
 extern "C"
 int IJSONIsValidObject(IJSONIsValidObjectParams* p) {
     return HandleExceptions([=] () {
-        std::string str = HandleAsString(p->contentsH);
         try {
+            std::string str = HandleAsString(p->contentsH);
+            if (str.empty()) {
+                p->result = 0;
+                return;
+            }
             json obj = json::parse(str);
             p->result = obj.is_object();
         }
@@ -170,6 +174,10 @@ int IJSONInsertString(IJSONInsertStringParams* p) {
     return HandleExceptions([=]() {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         std::string value = HandleAsString(p->contentsH);
 
         std::string result = InsertValue(obj, key, value);
@@ -183,6 +191,10 @@ int IJSONInsertStringArray(IJSONInsertStringArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         std::vector<std::string> strings = WaveToStringArray(p->strWave);
 
         std::string result = InsertValue(obj, key, strings);
@@ -196,6 +208,10 @@ int IJSONInsertNumber(IJSONInsertNumberParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         double value = p->val;
 
         std::string result = InsertValue(obj, key, value);
@@ -209,6 +225,10 @@ int IJSONInsertNumberArray(IJSONInsertNumberArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         std::vector<double> vals = WaveToDoubleArray(p->valsWave);
 
         std::string result = InsertValue(obj, key, vals);
@@ -222,6 +242,10 @@ int IJSONInsertBoolean(IJSONInsertBooleanParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         double value = p->val;
 
         std::string result = InsertValue(obj, key, (value != 0.0));
@@ -235,6 +259,10 @@ int IJSONInsertBooleanArray(IJSONInsertBooleanArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         std::vector<double> vals = WaveToDoubleArray(p->valsWave);
         std::vector<bool> bools(vals.size());
         std::transform(vals.cbegin(), vals.cend(), bools.begin(), [] (double v) -> bool {return v != 0.0; });
@@ -250,6 +278,10 @@ int IJSONInsertObject(IJSONInsertObjectParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         std::string value = HandleAsString(p->contentsH);
         json objToInsert = json::parse(value);
 
@@ -264,6 +296,10 @@ int IJSONInsertObjectArray(IJSONInsertObjectArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
+
         std::vector<std::string> strings = WaveToStringArray(p->strWave);
         std::vector<json> objsToInsert(strings.size());
         std::transform(strings.cbegin(), strings.cend(), objsToInsert.begin(), [] (const auto& str) -> json {return json::parse(str); });
@@ -278,6 +314,9 @@ int IJSONInsertNull(IJSONInsertNullParams* p) {
     p->resultH = nullptr;
     std::string obj = HandleAsString(p->objectH);
     std::string key = HandleAsString(p->keyH);
+    if ((obj.empty()) || (key.empty())) {
+        throw int(EXPECTED_STRING);
+    }
 
     std::string result = InsertValue(obj, key, nullptr);
     p->resultH = StringAsHandle(result);
@@ -374,6 +413,9 @@ int IJSONGetString(IJSONGetStringParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         std::string result = ReadValue<std::string>(obj, key);
         p->resultH = StringAsHandle(result);
@@ -386,6 +428,9 @@ int IJSONGetStringArray(IJSONGetStringArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
         
         std::vector<std::string> strings = ReadValue<std::vector<std::string>>(obj, key);
         p->resultWave = StringArrayToWave(strings);
@@ -397,6 +442,9 @@ int IJSONGetNumber(IJSONGetNumberParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         double result = ReadValue<double>(obj, key);
         p->result = result;
@@ -409,6 +457,9 @@ int IJSONGetNumberArray(IJSONGetNumberArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
         
         std::vector<double> vals = ReadValue<std::vector<double>>(obj, key);
         p->resultWave = NumberArrayToWave(vals);
@@ -420,6 +471,9 @@ int IJSONGetBoolean(IJSONGetBooleanParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         bool value = ReadValue<bool>(obj, key);
         p->result = value;
@@ -432,6 +486,9 @@ int IJSONGetBooleanArray(IJSONGetBooleanArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         std::vector<bool> result = ReadValue<std::vector<bool>>(obj, key);
         p->resultWave = BoolArrayToWave(result);
@@ -444,6 +501,9 @@ int IJSONGetObject(IJSONGetObjectParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         std::string result = ReadValue<json>(obj, key).dump();
         p->resultH = StringAsHandle(result);
@@ -456,6 +516,9 @@ int IJSONGetObjectArray(IJSONGetObjectArrayParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         std::vector<json> objs = ReadValue<std::vector<json>>(obj, key);
         std::vector<std::string> strings(objs.size());
@@ -469,6 +532,9 @@ int IJSONIsNull(IJSONIsNullParams* p) {
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
+        if ((obj.empty()) || (key.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         json pObj = json::parse(obj);
         p->result = pObj.at(key).is_null();
@@ -489,6 +555,9 @@ int IJSONGetTopLevelKeysInObject(IJSONGetTopLevelKeysInObjectParams* p) {
     p->resultWave = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
+        if (obj.empty()) {
+            throw int(EXPECTED_STRING);
+        }
 
         json pObj = json::parse(obj);
 
@@ -516,6 +585,9 @@ int IJSONEqualObjects(IJSONEqualObjectsParams* p) {
     return HandleExceptions([=]() {
         std::string obj1 = HandleAsString(p->object1H);
         std::string obj2 = HandleAsString(p->object1H);
+        if ((obj1.empty()) || (obj2.empty())) {
+            throw int(EXPECTED_STRING);
+        }
 
         json pObj1 = json::parse(obj1);
         json pObj2 = json::parse(obj2);
@@ -535,7 +607,11 @@ extern "C"
 int IJSONPrettyFormat(IJSONPrettyFormatParams* p) {
 	p->result = nullptr;
 	return HandleExceptions([=]() {
-		json pObj = json::parse(HandleAsString(p->objectH));
+        std::string obj = HandleAsString(p->objectH);
+        if (obj.empty()) {
+            throw int(EXPECTED_STRING);
+        }
+		json pObj = json::parse(obj);
 		std::string formatted = pObj.dump(4);
 		p->result = StringAsHandle(formatted);
 	});
