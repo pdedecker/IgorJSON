@@ -173,6 +173,13 @@ BEGIN
         HSTRING_TYPE,				// First parameter type.
         0,							// NOTE: 0 required to terminate list of parameter types.
 
+    "IJSONKeyExists\0",	// Function name.
+    F_EXTERNAL | F_THREADSAFE,		// Function category,
+    NT_FP64,						// Return value type.
+        HSTRING_TYPE,				// First parameter type.
+        HSTRING_TYPE,				// Second parameter type.
+        0,							// NOTE: 0 required to terminate list of parameter types.
+
     "IJSONEqualObjects\0",	        // Function name.
     F_EXTERNAL | F_THREADSAFE,		// Function category,
     NT_FP64,						// Return value type.

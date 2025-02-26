@@ -337,7 +337,7 @@ int IJSONInsertObject(IJSONInsertObjectParams* p) {
 extern "C"
 int IJSONInsertObjectArray(IJSONInsertObjectArrayParams* p) {
     Finally fin([=]() {
-        WMDisposeHandle(p->keyH);
+        WMDisposeHandle(p->objectH);
         WMDisposeHandle(p->keyH);
     });
     p->resultH = nullptr;
@@ -663,6 +663,35 @@ int IJSONGetTopLevelKeysInObject(IJSONGetTopLevelKeysInObjectParams* p) {
 }
 
 #pragma pack(2)		// All structures passed to Igor are two-byte aligned.
+struct IJSONKeyExistsParams
+{
+    Handle keyH;
+    Handle objectH;
+    UserFunctionThreadInfoPtr tp;   // Pointer to Igor private data.
+    double result;
+};
+typedef struct IJSONKeyExistsParams IJSONKeyExistsParams;
+
+extern "C"
+int IJSONKeyExists(IJSONKeyExistsParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
+    p->result = 0;
+    return HandleExceptions([=] () {
+        std::string obj = HandleAsString(p->objectH);
+        std::string key = HandleAsString(p->keyH);
+        if (obj.empty()) {
+            throw int(EXPECTED_STRING);
+        }
+
+        json pObj = json::parse(obj);
+        p->result = pObj.contains(key);
+    });
+}
+
+#pragma pack(2)		// All structures passed to Igor are two-byte aligned.
 struct IJSONEqualObjectsParams {
     Handle object1H;
     Handle object2H;
@@ -828,15 +857,18 @@ RegisterFunction()
             return (XOPIORecResult)IJSONGetTopLevelKeysInObject;
             break;
         case 21:
-            return (XOPIORecResult)IJSONEqualObjects;
+            return (XOPIORecResult)IJSONKeyExists;
             break;
         case 22:
-            return (XOPIORecResult)IJSONBase64Encode;
+            return (XOPIORecResult)IJSONEqualObjects;
             break;
         case 23:
+            return (XOPIORecResult)IJSONBase64Encode;
+            break;
+        case 24:
             return (XOPIORecResult)IJSONBase64Decode;
             break;
-		case 24:
+		case 25:
 			return (XOPIORecResult)IJSONPrettyFormat;
 			break;
         default:
