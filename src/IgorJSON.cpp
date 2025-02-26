@@ -14,6 +14,17 @@
 #include "Implementation.h"
 #include "Base64.h"
 
+class Finally {
+public:
+    Finally(std::function<void()> f) :
+        _f(f)
+    {}
+    ~Finally() {_f();}
+
+private:
+    std::function<void()> _f;
+};
+
 int HandleExceptions(std::function<void()> func) {
     try {
         func();
@@ -144,6 +155,10 @@ typedef struct IJSONInsertNullParams IJSONInsertNullParams;
 
 extern "C"
 int IJSONIsValidObject(IJSONIsValidObjectParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->contentsH);
+    });
+
     return HandleExceptions([=] () {
         try {
             std::string str = HandleAsString(p->contentsH);
@@ -170,6 +185,11 @@ int IJSONNewObject(IJSONNewObjectParams* p) {
 
 extern "C" 
 int IJSONInsertString(IJSONInsertStringParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->contentsH);
+        WMDisposeHandle(p->keyH);
+        WMDisposeHandle(p->objectH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=]() {
         std::string obj = HandleAsString(p->objectH);
@@ -187,6 +207,10 @@ int IJSONInsertString(IJSONInsertStringParams* p) {
 
 extern "C"
 int IJSONInsertStringArray(IJSONInsertStringArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -204,6 +228,10 @@ int IJSONInsertStringArray(IJSONInsertStringArrayParams* p) {
 
 extern "C"
 int IJSONInsertNumber(IJSONInsertNumberParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -221,6 +249,10 @@ int IJSONInsertNumber(IJSONInsertNumberParams* p) {
 
 extern "C"
 int IJSONInsertNumberArray(IJSONInsertNumberArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -238,6 +270,10 @@ int IJSONInsertNumberArray(IJSONInsertNumberArrayParams* p) {
 
 extern "C"
 int IJSONInsertBoolean(IJSONInsertBooleanParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -255,6 +291,10 @@ int IJSONInsertBoolean(IJSONInsertBooleanParams* p) {
 
 extern "C"
 int IJSONInsertBooleanArray(IJSONInsertBooleanArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -274,6 +314,10 @@ int IJSONInsertBooleanArray(IJSONInsertBooleanArrayParams* p) {
 
 extern "C"
 int IJSONInsertObject(IJSONInsertObjectParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -292,6 +336,10 @@ int IJSONInsertObject(IJSONInsertObjectParams* p) {
 
 extern "C"
 int IJSONInsertObjectArray(IJSONInsertObjectArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->keyH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -311,6 +359,10 @@ int IJSONInsertObjectArray(IJSONInsertObjectArrayParams* p) {
 
 extern "C"
 int IJSONInsertNull(IJSONInsertNullParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     std::string obj = HandleAsString(p->objectH);
     std::string key = HandleAsString(p->keyH);
@@ -409,6 +461,10 @@ typedef struct IJSONIsNullParams IJSONIsNullParams;
 
 extern "C"
 int IJSONGetString(IJSONGetStringParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -424,6 +480,10 @@ int IJSONGetString(IJSONGetStringParams* p) {
 
 extern "C"
 int IJSONGetStringArray(IJSONGetStringArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultWave = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -439,6 +499,10 @@ int IJSONGetStringArray(IJSONGetStringArrayParams* p) {
 
 extern "C"
 int IJSONGetNumber(IJSONGetNumberParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
@@ -453,6 +517,10 @@ int IJSONGetNumber(IJSONGetNumberParams* p) {
 
 extern "C"
 int IJSONGetNumberArray(IJSONGetNumberArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultWave = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -468,6 +536,10 @@ int IJSONGetNumberArray(IJSONGetNumberArrayParams* p) {
 
 extern "C"
 int IJSONGetBoolean(IJSONGetBooleanParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
@@ -482,6 +554,10 @@ int IJSONGetBoolean(IJSONGetBooleanParams* p) {
 
 extern "C"
 int IJSONGetBooleanArray(IJSONGetBooleanArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultWave = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -497,6 +573,10 @@ int IJSONGetBooleanArray(IJSONGetBooleanArrayParams* p) {
 
 extern "C"
 int IJSONGetObject(IJSONGetObjectParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultH = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -512,6 +592,10 @@ int IJSONGetObject(IJSONGetObjectParams* p) {
 
 extern "C"
 int IJSONGetObjectArray(IJSONGetObjectArrayParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     p->resultWave = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -529,6 +613,10 @@ int IJSONGetObjectArray(IJSONGetObjectArrayParams* p) {
 
 extern "C"
 int IJSONIsNull(IJSONIsNullParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+        WMDisposeHandle(p->keyH);
+    });
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
         std::string key = HandleAsString(p->keyH);
@@ -552,6 +640,9 @@ typedef struct IJSONGetTopLevelKeysInObjectParams IJSONGetTopLevelKeysInObjectPa
 
 extern "C"
 int IJSONGetTopLevelKeysInObject(IJSONGetTopLevelKeysInObjectParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+    });
     p->resultWave = nullptr;
     return HandleExceptions([=] () {
         std::string obj = HandleAsString(p->objectH);
@@ -582,6 +673,10 @@ typedef struct IJSONEqualObjectsParams IJSONEqualObjectsParams;
 
 extern "C"
 int IJSONEqualObjects(IJSONEqualObjectsParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->object1H);
+        WMDisposeHandle(p->object2H);
+    });
     return HandleExceptions([=]() {
         std::string obj1 = HandleAsString(p->object1H);
         std::string obj2 = HandleAsString(p->object1H);
@@ -605,6 +700,9 @@ typedef struct IJSONEqualObjectsParams IJSONEqualObjectsParams;
 
 extern "C"
 int IJSONPrettyFormat(IJSONPrettyFormatParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->objectH);
+    });
 	p->result = nullptr;
 	return HandleExceptions([=]() {
         std::string obj = HandleAsString(p->objectH);
@@ -648,6 +746,9 @@ int IJSONBase64Encode(IJSONBase64EncodeParams* p) {
 
 extern "C"
 int IJSONBase64Decode(IJSONBase64DecodeParams* p) {
+    Finally fin([=]() {
+        WMDisposeHandle(p->str);
+    });
     p->resultWave = nullptr;
     return HandleExceptions([=] () {
         std::string encoded = HandleAsString(p->str);
