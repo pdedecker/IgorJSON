@@ -315,6 +315,7 @@ int IJSONInsertBooleanArray(IJSONInsertBooleanArrayParams* p) {
 extern "C"
 int IJSONInsertObject(IJSONInsertObjectParams* p) {
     Finally fin([=]() {
+        WMDisposeHandle(p->contentsH);
         WMDisposeHandle(p->objectH);
         WMDisposeHandle(p->keyH);
     });
